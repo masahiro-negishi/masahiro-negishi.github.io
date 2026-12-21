@@ -22,6 +22,10 @@ export const publications: Publication[] = [
     type: "journal",
     abbr: "npj Comput Mater",
     url: "https://www.nature.com/articles/s41524-026-02417-y",
+    image: "/assets/img/entries/work/xtaledit.png",
+    imageAlt:
+      "A generated crystal can match a training sample exactly (Duplicate), match after elemental substitution (Substituted), or have no match (Unmatched).",
+    featured: true,
   },
   {
     title:
@@ -123,7 +127,6 @@ export const publications: Publication[] = [
     abbr: "NeurIPS",
     url: "https://neurips.cc/virtual/2024/100013",
     image: "/assets/img/entries/work/symbolic.pdf",
-    featured: true,
   },
   {
     title: "Scaling Laws of Dataset Size for VideoGPT",
