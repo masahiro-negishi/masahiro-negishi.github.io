@@ -15,6 +15,16 @@ export type Publication = {
 export const publications: Publication[] = [
   {
     title:
+      "Substitution-Based Analysis of Structural Novelty for Generative Models of Materials",
+    authors: ["Masahiro Negishi", "Aron Walsh"],
+    venue: "npj Computational Materials",
+    year: 2026,
+    type: "journal",
+    abbr: "npj Comput Mater",
+    url: "https://www.nature.com/articles/s41524-026-02417-y",
+  },
+  {
+    title:
       "SMACT v4: Enhanced Screening and Prediction Tools for Computational Materials Design",
     authors: [
       "Kinga O. Mastej",
@@ -54,16 +64,6 @@ export const publications: Publication[] = [
     type: "preprint",
     abbr: "arXiv",
     url: "https://arxiv.org/abs/2607.17910",
-  },
-  {
-    title:
-      "Substitution-Based Analysis of Structural Novelty for Generative Models of Materials",
-    authors: ["Masahiro Negishi", "Aron Walsh"],
-    venue: "arXiv:2606.23166",
-    year: 2026,
-    type: "preprint",
-    abbr: "arXiv",
-    url: "https://arxiv.org/abs/2606.23166",
   },
   {
     title:

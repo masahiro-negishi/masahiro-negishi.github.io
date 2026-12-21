@@ -21,6 +21,14 @@ const years = Object.keys(grouped)
   <section class="page-heading">
     <p class="eyebrow">Research output</p>
     <h1>Publications</h1>
+    <div class="actions" role="radiogroup" aria-label="Filter by authorship">
+      <label class="button">
+        <input type="radio" name="authorship" value="all" checked /> All
+      </label>
+      <label class="button">
+        <input type="radio" name="authorship" value="first" /> First author
+      </label>
+    </div>
   </section>
 
   {
@@ -31,7 +39,9 @@ const years = Object.keys(grouped)
         </header>
         <div class="publication-list">
           {grouped[year].map((publication) => (
-            <article class="publication">
+            <article
+              class:list={["publication", { "first-author": publication.authors[0] === site.name }]}
+            >
               <div class="pub-meta">
                 {publication.abbr && <span class="tag">{publication.abbr}</span>}
                 <span>{publication.type}</span>
@@ -59,3 +69,29 @@ const years = Object.keys(grouped)
     ))
   }
 </BaseLayout>
+
+<style>
+  .button {
+    cursor: pointer;
+  }
+
+  .button input {
+    margin: 0;
+    accent-color: var(--accent-strong);
+  }
+
+  .button:has(:checked) {
+    background: var(--surface);
+    border-color: var(--accent-strong);
+  }
+
+  .button:has(:focus-visible) {
+    outline: 2px solid var(--accent-strong);
+    outline-offset: 3px;
+  }
+
+  .page-heading:has([value="first"]:checked) ~ .section:not(:has(.first-author)),
+  .page-heading:has([value="first"]:checked) ~ .section .publication:not(.first-author) {
+    display: none;
+  }
+</style>
