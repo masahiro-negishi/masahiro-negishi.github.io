@@ -116,7 +116,7 @@ nav a.active {
   display: grid;
   gap: 40px;
   grid-template-columns: minmax(0, 1fr) 300px;
-  padding: 66px 0 38px;
+  padding-bottom: 38px;
 }
 
 .eyebrow {
@@ -143,10 +143,20 @@ h1 {
   max-width: 780px;
 }
 
-.hero h1 {
-  font-size: 4.2rem;
+.hero > div {
+  container-type: inline-size;
+}
+
+.hero h1,
+.name-ja {
+  font-size: min(4.2rem, 11cqw);
   max-width: none;
   white-space: nowrap;
+}
+
+.name-ja {
+  line-height: 1.08;
+  margin: 8px 0 0;
 }
 
 h2 {
@@ -176,6 +186,7 @@ p {
   aspect-ratio: 6 / 7;
   border: 1px solid var(--line);
   border-radius: 50%;
+  margin-inline: auto;
   overflow: hidden;
   width: min(300px, 100%);
 }
@@ -495,6 +506,11 @@ p {
   padding: 58px 0 32px;
 }
 
+.hero,
+.page-heading:has(> h1:first-child) {
+  padding-top: clamp(24px, 4vw, 32px);
+}
+
 .page-heading p {
   color: var(--muted);
   font-size: 1.1rem;
@@ -588,11 +604,8 @@ p {
     grid-template-columns: 1fr;
   }
 
-  .hero {
-    padding-top: 42px;
-  }
-
-  .hero h1 {
+  .hero h1,
+  .name-ja {
     font-size: 2.15rem;
   }
 
